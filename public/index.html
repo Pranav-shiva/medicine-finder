@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediFind — Medicine Alternative Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Background decoration -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-grid"></div>
+
+  <!-- Nav -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">⚕</span>
+      <span class="brand-name">MediFind</span>
+    </div>
+    <a href="/admin" class="nav-admin-btn">Admin Panel →</a>
+  </nav>
+
+  <!-- Hero -->
+  <main class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Safe · Reliable · Instant</div>
+      <h1 class="hero-title">
+        Find the right<br>
+        <span class="highlight">alternative</span><br>
+        medicine
+      </h1>
+      <p class="hero-subtitle">
+        Search any medicine and instantly discover safe alternatives,
+        categories, and side effects — all in one place.
+      </p>
+
+      <!-- Search -->
+      <div class="search-wrapper">
+        <div class="search-container" id="searchContainer">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="medicineName"
+            class="search-input"
+            placeholder="Type a medicine name..."
+            autocomplete="off"
+            onkeydown="handleKey(event)"
+          >
+          <button class="search-btn" onclick="searchMedicine()">
+            <span class="btn-text">Search</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+        <p class="search-hint">Try: <button class="pill-suggestion" onclick="quickSearch('Paracetamol')">Paracetamol</button> <button class="pill-suggestion" onclick="quickSearch('Ibuprofen')">Ibuprofen</button> <button class="pill-suggestion" onclick="quickSearch('Amoxicillin')">Amoxicillin</button></p>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="pill-card floating">
+        <div class="pill-dot"></div>
+        <span>Pain Relief</span>
+      </div>
+      <div class="pill-card floating delay-1">
+        <div class="pill-dot green"></div>
+        <span>Antibiotic</span>
+      </div>
+      <div class="pill-card floating delay-2">
+        <div class="pill-dot orange"></div>
+        <span>Antidiabetic</span>
+      </div>
+      <div class="capsule-visual">
+        <div class="capsule-top"></div>
+        <div class="capsule-bottom"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Loader -->
+  <div id="loader" class="loader-overlay hidden">
+    <div class="loader-spinner"></div>
+    <p>Searching database…</p>
+  </div>
+
+  <!-- Result Section -->
+  <section id="resultSection" class="result-section hidden">
+    <div class="result-container">
+
+      <button class="back-btn" onclick="clearResult()">← New Search</button>
+
+      <div class="result-header">
+        <div class="result-icon">💊</div>
+        <div>
+          <h2 id="resultName" class="result-name"></h2>
+          <span id="resultCategory" class="result-category-badge"></span>
+        </div>
+      </div>
+
+      <p id="resultDescription" class="result-description"></p>
+
+      <div class="result-grid">
+        <div class="result-card alternatives-card">
+          <h3 class="card-title"><span>🔄</span> Alternative Medicines</h3>
+          <ul id="alternativesList" class="alternatives-list"></ul>
+        </div>
+        <div class="result-card side-effects-card">
+          <h3 class="card-title"><span>⚠️</span> Side Effects</h3>
+          <ul id="sideEffectsList" class="side-effects-list"></ul>
+        </div>
+      </div>
+
+      <p class="disclaimer">⚕ Always consult a licensed healthcare professional before switching medications.</p>
+    </div>
+  </section>
+
+  <!-- Error Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

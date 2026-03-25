@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — MediFind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-grid"></div>
+
+  <!-- Nav -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">⚕</span>
+      <span class="brand-name">MediFind</span>
+      <span class="admin-tag">Admin</span>
+    </div>
+    <a href="/" class="nav-admin-btn">← User View</a>
+  </nav>
+
+  <div class="admin-layout">
+
+    <!-- Add Medicine Form -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-header">
+        <h2>Add Medicine</h2>
+        <p>Fill in the details to add a new entry</p>
+      </div>
+
+      <div class="admin-form" id="adminForm">
+
+        <div class="form-group">
+          <label for="name">Medicine Name <span class="required">*</span></label>
+          <input type="text" id="name" placeholder="e.g. Paracetamol" autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category <span class="required">*</span></label>
+          <input type="text" id="category" placeholder="e.g. Pain Relief">
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" placeholder="Brief description of the medicine..." rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="alternatives">Alternatives</label>
+          <input type="text" id="alternatives" placeholder="Ibuprofen, Aspirin, Naproxen">
+          <small class="hint">Separate with commas</small>
+        </div>
+
+        <div class="form-group">
+          <label for="sideEffects">Side Effects</label>
+          <input type="text" id="sideEffects" placeholder="Nausea, Headache, Dizziness">
+          <small class="hint">Separate with commas</small>
+        </div>
+
+        <button class="admin-submit-btn" onclick="addMedicine()">
+          <span id="btnText">➕ Add Medicine</span>
+          <div id="btnLoader" class="btn-loader hidden"></div>
+        </button>
+
+        <div id="formMessage" class="form-message hidden"></div>
+      </div>
+    </aside>
+
+    <!-- Medicine List -->
+    <main class="admin-main">
+      <div class="admin-main-header">
+        <h2>All Medicines <span id="totalCount" class="count-badge">0</span></h2>
+        <div class="admin-search">
+          <input type="text" id="filterInput" placeholder="🔍 Filter medicines..." oninput="filterMedicines()">
+        </div>
+      </div>
+
+      <div id="medicineListLoader" class="list-loader">
+        <div class="loader-spinner small"></div>
+        <span>Loading medicines…</span>
+      </div>
+
+      <div id="medicineGrid" class="medicine-grid"></div>
+
+      <p id="emptyState" class="empty-state hidden">No medicines found. Add one using the form!</p>
+    </main>
+  </div>
+
+  <!-- Edit Modal -->
+  <div id="editModal" class="modal-overlay hidden" onclick="closeModal(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Edit Medicine</h3>
+        <button class="modal-close" onclick="closeEditModal()">✕</button>
+      </div>
+      <input type="hidden" id="editId">
+
+      <div class="form-group">
+        <label>Medicine Name <span class="required">*</span></label>
+        <input type="text" id="editName" placeholder="Medicine name">
+      </div>
+      <div class="form-group">
+        <label>Category <span class="required">*</span></label>
+        <input type="text" id="editCategory" placeholder="Category">
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="editDescription" rows="3" placeholder="Description"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Alternatives</label>
+        <input type="text" id="editAlternatives" placeholder="Alt1, Alt2, Alt3">
+        <small class="hint">Separate with commas</small>
+      </div>
+      <div class="form-group">
+        <label>Side Effects</label>
+        <input type="text" id="editSideEffects" placeholder="Effect1, Effect2">
+        <small class="hint">Separate with commas</small>
+      </div>
+      <div class="modal-actions">
+        <button class="cancel-btn" onclick="closeEditModal()">Cancel</button>
+        <button class="save-btn" onclick="saveEdit()">Save Changes</button>
+      </div>
+      <div id="editMessage" class="form-message hidden"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
